@@ -1,4 +1,4 @@
-# Baseline
+# Baseline - Single Stage
 # Image taken from: https://hub.docker.com/_/node
 FROM node:26 
 
