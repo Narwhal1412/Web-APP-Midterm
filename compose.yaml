@@ -22,7 +22,7 @@ services:
  backend:
   build: ./Backend
   environment:
-   APP_KEY: ${APP_KEY}
+   APP_KEY: ${APP_KEY:?APP_KEY must be set in .env}
    DB_CONNECTION: mariadb
    DB_HOST: ${DB_HOST}
    DB_DATABASE: ${DB_DATABASE}
