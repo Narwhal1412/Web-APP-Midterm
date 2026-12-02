@@ -1,0 +1,24 @@
+# Multi-Stage
+# Stage 1: Builder Stage
+# Image taken from: https://hub.docker.com/_/node
+FROM node:26 AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+RUN npm run build
+
+# Stage 2: Runtime only Stage
+# Image taken from: https://hub.docker.com/_/nginx
+FROM nginx:alpine
+
+# Copy configuration files and place it inside of nginx image
+COPY nginx.conf /etc/nginx/nginx.conf
+# Output files from the builder stage copied
+COPY --from=builder /app/dist /usr/share/nginx/html
+
+# Document this image exposes port 80
+EXPOSE 80
