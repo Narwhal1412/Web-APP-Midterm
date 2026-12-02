@@ -1,0 +1,21 @@
+# Baseline - Single Stage (Proper cache-order)
+# Image taken from: https://hub.docker.com/_/node
+FROM node:26 
+
+WORKDIR /app
+
+# Copy the package manifest
+# So source edits reuse the the npm install layer
+COPY package*.json ./
+RUN npm install
+
+# Then copy the rest of the source code
+COPY . .
+# And build
+RUN npm run build
+
+# Document this image exposes port 80
+EXPOSE 80
+
+# This command runs whenever the container starts
+CMD ["npm", "run", "preview"]
