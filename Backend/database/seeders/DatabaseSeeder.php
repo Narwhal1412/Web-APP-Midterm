@@ -15,11 +15,37 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Create the test account,
+        // firstOrCreate makes sure test account already exists, if not
+        // create it
+        $user = User::firstOrCreate(
+            ['email' => 'test@demo.com'],
+            [
+                'name' => 'Test Account',
+                'password' => 'test@123',
+            ]
+        );
+        // Notes for the test account
+        $notes = [
+            [
+                'title' => 'Welcome to Notes App',
+                'content' => 'This is Pre-made by DatabaseSeeder',
+            ],
+            [
+                'title' => 'Redis Cache Test',
+                'content' => 'Reload the list to see X-Cache flip from MISS to HIT.',
+            ],
+            [
+                'title' => 'Volume Persistence Check',
+                'content' => 'Run docker compose down && docker compose up — this note should survive.',
+            ],
+        ];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach ($notes as $note) {
+            $user->notes()->firstOrCreate(
+                ['title' => $note['title']],
+                ['content' => $note['content']],
+            );
+        }
     }
 }
