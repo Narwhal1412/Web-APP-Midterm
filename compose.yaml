@@ -8,6 +8,7 @@ services:
    MARIADB_DATABASE: ${DB_NAME}
    MARIADB_USER: ${DB_USER}
    MARIADB_PASSWORD: ${DB_PASSWORD}
+  restart: unless-stopped
   volumes:
    - webapp_db_data:/var/lib/mysql
    # Loads the default init database, when the database is empty
@@ -64,6 +65,7 @@ services:
    interval: 10s
    timeout: 3s
    retries: 3
+  restart: unless-stopped
 
 volumes:
  webapp_db_data:
