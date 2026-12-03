@@ -8,6 +8,7 @@ services:
    MARIADB_DATABASE: ${DB_NAME}
    MARIADB_USER: ${DB_USER}
    MARIADB_PASSWORD: ${DB_PASSWORD}
+  restart: unless-stopped
   volumes:
    - webapp_db_data:/var/lib/mysql
    # Loads the default init database, when the database is empty
@@ -39,6 +40,13 @@ services:
    redis:
     condition: service_healthy
   restart: unless-stopped
+  healthcheck:
+   # Laravel built in health route /up
+   test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/up"]
+   interval: 10s
+   timeout: 3s
+   retries: 3
+   start_period: 15s
 
  # redis
  redis:
@@ -64,6 +72,7 @@ services:
    interval: 10s
    timeout: 3s
    retries: 3
+  restart: unless-stopped
 
 volumes:
  webapp_db_data:

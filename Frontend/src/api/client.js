@@ -1,5 +1,5 @@
 import { requestLog } from '../lib/requestLog';
-// Bench 3
+// Bench 001012123132132
 // Read from .env (VITE_API_BASE). Falls back to '/api': nginx (docker) or the Vite proxy (dev) forwards it to the backend.
 const BASE = import.meta.env.VITE_API_BASE || '/api';
 
