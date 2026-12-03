@@ -137,7 +137,7 @@ For cached rebuild timing, edit one comment line in `Backend/routes/api.php` or 
 ### Experiment 3: Crash Recovery & Data Persistence
 Open `http://localhost:3000/#status` in the browser, then kill any service abruptly:
 ```bash
-docker compose kill backend   # or db, redis, frontend
+bash crash-test.sh backend# or db, redis, frontend
 docker compose ps
 docker compose logs --tail=30 backend
 ```
