@@ -4,7 +4,7 @@ use App\Http\Controllers\HealthController;
 use App\Http\Controllers\NoteController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
-
+// Bench 3
 // Protected route outside of group
 Route::get('/user', [AuthController::class, 'user'])->middleware('auth:sanctum');
 

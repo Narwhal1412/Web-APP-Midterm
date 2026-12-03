@@ -1,3 +1,4 @@
+# Baseline - Single Stage
 # Starting from a base image to be used for this image
 # Taken from https://hub.docker.com/layers/library/php/8.5-cli/images/sha256-09d20dfc7c29dda284b6cf3ed7c2eef13b95cb63230bf873b2fa9278c6072d6f
 FROM  php:8.5-cli 

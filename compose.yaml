@@ -20,9 +20,11 @@ services:
  
  # Backend
  backend:
-  build: ./Backend
+  build:
+   context: ./Backend
+   dockerfile: Dockerfile.multi
   environment:
-   APP_KEY: ${APP_KEY}
+   APP_KEY: ${APP_KEY:?APP_KEY must be set in .env}
    DB_CONNECTION: mariadb
    DB_HOST: ${DB_HOST}
    DB_DATABASE: ${DB_DATABASE}
@@ -49,12 +51,19 @@ services:
   
  # Frontend
  frontend:
-  build: ./Frontend
+  build: 
+   context: ./Frontend
+   dockerfile: Dockerfile.multi
   environment:
-  #  Talk to the backend via docker network 
-   VITE_BACKEND: ${VITE_BACKEND}
+   # For nginx upstream
+   BACKEND_UPSTREAM: ${BACKEND_UPSTREAM:-webapp_backend:8000}
   depends_on:
    - backend
+  healthcheck:
+   test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+   interval: 10s
+   timeout: 3s
+   retries: 3
 
 volumes:
  webapp_db_data:
