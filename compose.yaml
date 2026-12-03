@@ -40,6 +40,13 @@ services:
    redis:
     condition: service_healthy
   restart: unless-stopped
+  healthcheck:
+   # Laravel built in health route /up
+   test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/up"]
+   interval: 10s
+   timeout: 3s
+   retries: 3
+   start_period: 15s
 
  # redis
  redis:
