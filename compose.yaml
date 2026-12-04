@@ -33,7 +33,6 @@ services:
    DB_PASSWORD: ${DB_PASSWORD}
    CACHE_STORE: redis
    REDIS_HOST: redis
-   REDIS_MAX_RETRIES: 0
   depends_on:
    db: 
     # Passes health check
