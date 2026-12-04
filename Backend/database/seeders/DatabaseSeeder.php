@@ -32,10 +32,6 @@ class DatabaseSeeder extends Seeder
                 'content' => 'This is Pre-made by DatabaseSeeder',
             ],
             [
-                'title' => 'Redis Cache Test',
-                'content' => 'Reload the list to see X-Cache flip from MISS to HIT.',
-            ],
-            [
                 'title' => 'Volume Persistence Check',
                 'content' => 'Run docker compose down && docker compose up — this note should survive.',
             ],
